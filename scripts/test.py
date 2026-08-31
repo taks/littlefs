@@ -833,6 +833,9 @@ def run_stage(name, runner_, ids, stdout_, trace_, output_, **args):
                     except BrokenPipeError:
                         pass
 
+                if line.startswith("log"):
+                    print(line, end="")
+
                 m = pattern.match(line)
                 if m:
                     op = m.group('op') or m.group('op_')

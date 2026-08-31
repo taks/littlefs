@@ -392,6 +392,9 @@ endif
 test: test-runner
 	./scripts/test.py $(TEST_RUNNER) $(TESTFLAGS)
 
+runtest: test-runner
+	./scripts/test.py $(TEST_RUNNER) -v -O- test_seek_reentrant_write
+
 ## List the tests
 .PHONY: test-list
 test-list: test-runner
@@ -429,7 +432,7 @@ endif
 # note we remove some binary dependent files during compilation,
 # otherwise it's way to easy to end up with outdated results
 bench-runner build-bench: $(BENCH_RUNNER)
-ifdef YES_COV 
+ifdef YES_COV
 	rm -f $(BENCH_GCDA)
 endif
 ifdef YES_PERF

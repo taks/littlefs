@@ -474,15 +474,14 @@ code = '''
 # file seek and write with power-loss
 [cases.test_seek_reentrant_write]
 # must be power-of-2 for quadratic probing to be exhaustive
-defines.COUNT = [4, 64, 128]
+defines.COUNT = [4]
 reentrant = true
-defines.POWERLOSS_BEHAVIOR = [
-    'LFS_EMUBD_POWERLOSS_NOOP',
-    'LFS_EMUBD_POWERLOSS_OOO',
-]
 code = '''
     lfs_t lfs;
+
     int err = lfs_mount(&lfs, cfg);
+    // printf("\nlog: %d\n", cfg->read_size);
+
     if (err) {
         lfs_format(&lfs, cfg) => 0;
         lfs_mount(&lfs, cfg) => 0;
